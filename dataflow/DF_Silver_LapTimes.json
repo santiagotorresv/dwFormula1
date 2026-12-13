@@ -1,6 +1,9 @@
 {
 	"name": "DF_Silver_LapTimes",
 	"properties": {
+		"folder": {
+			"name": "Silver"
+		},
 		"type": "MappingDataFlow",
 		"typeProperties": {
 			"sources": [
