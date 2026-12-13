@@ -1,0 +1,105 @@
+{
+	"name": "DF_Silver_Races",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "DS_Bronze_Races",
+						"type": "DatasetReference"
+					},
+					"name": "source1"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "DS_Silver_Races",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
+			"transformations": [
+				{
+					"name": "derivedColumn1"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          raceId as string,",
+				"          year as string,",
+				"          round as string,",
+				"          circuitId as string,",
+				"          name as string,",
+				"          date as string,",
+				"          time as string,",
+				"          url as string,",
+				"          fp1_date as string,",
+				"          fp1_time as string,",
+				"          fp2_date as string,",
+				"          fp2_time as string,",
+				"          fp3_date as string,",
+				"          fp3_time as string,",
+				"          quali_date as string,",
+				"          quali_time as string,",
+				"          sprint_date as string,",
+				"          sprint_time as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     isolationLevel: 'READ_UNCOMMITTED',",
+				"     format: 'table') ~> source1",
+				"source1 derive(raceId = toInteger(trim(raceId)),",
+				"          year = toShort(trim(year)),",
+				"          round = toShort(trim(round)),",
+				"          circuitId = toInteger(trim(circuitId)),",
+				"          name = initCap(lower(trim(name))),",
+				"          date = case(regexMatch(trim(date),'^[0-9]{4}/[0-9]{2}/[0-9]{2}$'),toDate(trim(date),'yyyy/MM/dd'),regexMatch(trim(date),'^[0-9]{2}/[0-9]{2}/[0-9]{4}$'),toDate(trim(date),'dd/MM/yyyy'),regexMatch(trim(date),'^[0-9]{2}-[0-9]{2}-[0-9]{4}$'),toDate(trim(date),'MM-dd-yyyy'),regexMatch(trim(date),'^[0-9]{2}-[A-Za-z]{3}-[0-9]{4}$'),toDate(trim(date),'dd-MMM-yyyy'),toDate(trim(date),'yyyy-MM-dd')),",
+				"          time = iif(length(trim(time)) == 8, trim(time), toString(null())),",
+				"          url = trim(url),",
+				"          fp1_date = toDate(trim(fp1_date),'yyyy-MM-dd'),",
+				"          fp1_time = iif(length(trim(fp1_time)) == 8, trim(fp1_time), toString(null())),",
+				"          fp2_date = toDate(trim(fp2_date),'yyyy-MM-dd'),",
+				"          fp2_time = iif(length(trim(fp2_time)) == 8, trim(fp2_time), toString(null())),",
+				"          fp3_date = toDate(trim(fp3_date),'yyyy-MM-dd'),",
+				"          fp3_time = iif(length(trim(fp3_time)) == 8, trim(fp3_time), toString(null())),",
+				"          quali_date = toDate(trim(quali_date),'yyyy-MM-dd'),",
+				"          quali_time = iif(length(trim(quali_time)) == 8, trim(quali_time), toString(null())),",
+				"          sprint_date = toDate(trim(sprint_date),'yyyy-MM-dd'),",
+				"          sprint_time = iif(length(trim(sprint_time)) == 8, trim(sprint_time), toString(null()))) ~> derivedColumn1",
+				"derivedColumn1 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     input(",
+				"          raceId as integer,",
+				"          year as integer,",
+				"          round as integer,",
+				"          circuitId as integer,",
+				"          name as string,",
+				"          date as date,",
+				"          time as string,",
+				"          url as string,",
+				"          fp1_date as date,",
+				"          fp1_time as string,",
+				"          fp2_date as date,",
+				"          fp2_time as string,",
+				"          fp3_date as date,",
+				"          fp3_time as string,",
+				"          quali_date as date,",
+				"          quali_time as string,",
+				"          sprint_date as date,",
+				"          sprint_time as string",
+				"     ),",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError') ~> sink1"
+			]
+		}
+	}
+}
