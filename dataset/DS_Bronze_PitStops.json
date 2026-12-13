@@ -1,0 +1,45 @@
+{
+	"name": "DS_Bronze_PitStops",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_AzureSQL_Formula1",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "raceId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "driverId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "stop",
+				"type": "nvarchar"
+			},
+			{
+				"name": "lap",
+				"type": "nvarchar"
+			},
+			{
+				"name": "time",
+				"type": "nvarchar"
+			},
+			{
+				"name": "duration",
+				"type": "nvarchar"
+			},
+			{
+				"name": "milliseconds",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "bronze",
+			"table": "pit_stops"
+		}
+	}
+}
