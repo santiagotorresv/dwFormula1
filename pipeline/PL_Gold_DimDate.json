@@ -27,6 +27,9 @@
 				}
 			}
 		],
+		"folder": {
+			"name": "Gold"
+		},
 		"annotations": []
 	}
 }

@@ -1,0 +1,63 @@
+{
+	"name": "DS_Origen_FactLapTimes",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_AzureSQL_Formula1",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "race_sk",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "date_sk",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "driver_sk",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "constructor_sk",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "circuit_sk",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "lap_number",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "lap_position",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "lap_time_ms",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "lap_time_sec",
+				"type": "decimal",
+				"precision": 8,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "gold",
+			"table": "vw_origen_fact_lap_times"
+		}
+	}
+}
