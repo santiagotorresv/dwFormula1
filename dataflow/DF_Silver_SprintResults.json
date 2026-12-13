@@ -1,0 +1,99 @@
+{
+	"name": "DF_Silver_SprintResults",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "DS_Bronze_SprintResults",
+						"type": "DatasetReference"
+					},
+					"name": "source1"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "DS_Silver_SprintResults",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
+			"transformations": [
+				{
+					"name": "derivedColumn1"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          resultId as string,",
+				"          raceId as string,",
+				"          driverId as string,",
+				"          constructorId as string,",
+				"          number as string,",
+				"          grid as string,",
+				"          position as string,",
+				"          positionText as string,",
+				"          positionOrder as string,",
+				"          points as string,",
+				"          laps as string,",
+				"          time as string,",
+				"          milliseconds as string,",
+				"          fastestLap as string,",
+				"          fastestLapTime as string,",
+				"          statusId as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     isolationLevel: 'READ_UNCOMMITTED',",
+				"     format: 'table') ~> source1",
+				"source1 derive(resultId = toInteger(trim(resultId)),",
+				"          raceId = toInteger(trim(raceId)),",
+				"          driverId = toInteger(trim(driverId)),",
+				"          constructorId = toInteger(trim(constructorId)),",
+				"          number = toShort(trim(number)),",
+				"          grid = toShort(trim(grid)),",
+				"          position = toShort(trim(position)),",
+				"          positionText = trim(positionText),",
+				"          positionOrder = toShort(trim(positionOrder)),",
+				"          points = toDecimal(trim(points),6,2),",
+				"          laps = toShort(trim(laps)),",
+				"          time = iif(regexMatch(trim(time),'^[+0-9].*'),trim(time),toString(null())),",
+				"          milliseconds = toLong(trim(milliseconds)),",
+				"          fastestLap = toShort(trim(fastestLap)),",
+				"          fastestLapTime = iif(regexMatch(trim(fastestLapTime),'^[0-9].*'),trim(fastestLapTime),toString(null())),",
+				"          statusId = toInteger(trim(statusId))) ~> derivedColumn1",
+				"derivedColumn1 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     input(",
+				"          resultId as integer,",
+				"          raceId as integer,",
+				"          driverId as integer,",
+				"          constructorId as integer,",
+				"          number as integer,",
+				"          grid as integer,",
+				"          position as integer,",
+				"          positionText as string,",
+				"          positionOrder as integer,",
+				"          points as decimal(6,2),",
+				"          laps as integer,",
+				"          time as string,",
+				"          milliseconds as long,",
+				"          fastestLap as integer,",
+				"          fastestLapTime as string,",
+				"          statusId as integer",
+				"     ),",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError') ~> sink1"
+			]
+		}
+	}
+}
