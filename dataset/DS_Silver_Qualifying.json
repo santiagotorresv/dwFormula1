@@ -1,0 +1,59 @@
+{
+	"name": "DS_Silver_Qualifying",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_AzureSQL_Formula1",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "qualifyId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "raceId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "driverId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "constructorId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "number",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "position",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "q1",
+				"type": "nvarchar"
+			},
+			{
+				"name": "q2",
+				"type": "nvarchar"
+			},
+			{
+				"name": "q3",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "silver",
+			"table": "qualifying"
+		}
+	}
+}
