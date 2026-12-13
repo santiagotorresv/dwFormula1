@@ -1,0 +1,21 @@
+{
+	"name": "DS_Origen_Calendario",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_AzureSQL_Formula1",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "full_date",
+				"type": "date"
+			}
+		],
+		"typeProperties": {
+			"schema": "gold",
+			"table": "vw_calendario"
+		}
+	}
+}
