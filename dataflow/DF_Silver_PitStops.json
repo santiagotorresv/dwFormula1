@@ -12,10 +12,21 @@
 					"name": "source1"
 				}
 			],
-			"sinks": [],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "DS_Silver_PitStops",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
 			"transformations": [
 				{
 					"name": "derivedColumn1"
+				},
+				{
+					"name": "eliminarDuplicados"
 				}
 			],
 			"scriptLines": [
@@ -38,7 +49,33 @@
 				"          lap = toShort(trim(lap)),",
 				"          time = trim(time),",
 				"          duration = trim(duration),",
-				"          milliseconds = toInteger(trim(milliseconds))) ~> derivedColumn1"
+				"          milliseconds = toInteger(trim(milliseconds))) ~> derivedColumn1",
+				"derivedColumn1 aggregate(groupBy(raceId,",
+				"          driverId,",
+				"          stop),",
+				"     lap = first(lap),",
+				"          time = first(time),",
+				"          duration = first(duration),",
+				"          milliseconds = first(milliseconds)) ~> eliminarDuplicados",
+				"eliminarDuplicados sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     input(",
+				"          raceId as integer,",
+				"          driverId as integer,",
+				"          stop as integer,",
+				"          lap as integer,",
+				"          time as string,",
+				"          duration as string,",
+				"          milliseconds as integer",
+				"     ),",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError') ~> sink1"
 			]
 		}
 	}

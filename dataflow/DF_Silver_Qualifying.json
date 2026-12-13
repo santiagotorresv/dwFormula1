@@ -1,0 +1,48 @@
+{
+	"name": "DF_Silver_Qualifying",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "DS_Bronze_Qualifying",
+						"type": "DatasetReference"
+					},
+					"name": "source1"
+				}
+			],
+			"sinks": [],
+			"transformations": [
+				{
+					"name": "derivedColumn1"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          qualifyId as string,",
+				"          raceId as string,",
+				"          driverId as string,",
+				"          constructorId as string,",
+				"          number as string,",
+				"          position as string,",
+				"          q1 as string,",
+				"          q2 as string,",
+				"          q3 as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     isolationLevel: 'READ_UNCOMMITTED',",
+				"     format: 'table') ~> source1",
+				"source1 derive(qualifyId = toInteger(trim(qualifyId)),",
+				"          raceId = toInteger(trim(raceId)),",
+				"          columna2 = ERROR_FUNCTION(''),",
+				"          columna3 = ERROR_FUNCTION(''),",
+				"          columna4 = ERROR_FUNCTION(''),",
+				"          columna5 = ERROR_FUNCTION(''),",
+				"          columna6 = ERROR_FUNCTION(''),",
+				"          columna7 = ERROR_FUNCTION('')) ~> derivedColumn1"
+			]
+		}
+	}
+}
