@@ -1,6 +1,9 @@
 {
 	"name": "DF_Gold_DimRace",
 	"properties": {
+		"folder": {
+			"name": "Gold"
+		},
 		"type": "MappingDataFlow",
 		"typeProperties": {
 			"sources": [

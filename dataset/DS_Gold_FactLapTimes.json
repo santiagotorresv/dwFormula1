@@ -5,6 +5,9 @@
 			"referenceName": "LS_AzureSQL_Formula1",
 			"type": "LinkedServiceReference"
 		},
+		"folder": {
+			"name": "Gold"
+		},
 		"annotations": [],
 		"type": "AzureSqlTable",
 		"schema": [

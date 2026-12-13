@@ -1,6 +1,9 @@
 {
 	"name": "DF_Gold_DimConstructor",
 	"properties": {
+		"folder": {
+			"name": "Gold"
+		},
 		"type": "MappingDataFlow",
 		"typeProperties": {
 			"sources": [
