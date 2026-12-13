@@ -12,7 +12,15 @@
 					"name": "source1"
 				}
 			],
-			"sinks": [],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "DS_Silver_Qualifying",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
 			"transformations": [
 				{
 					"name": "derivedColumn1"
@@ -36,12 +44,34 @@
 				"     format: 'table') ~> source1",
 				"source1 derive(qualifyId = toInteger(trim(qualifyId)),",
 				"          raceId = toInteger(trim(raceId)),",
-				"          columna2 = ERROR_FUNCTION(''),",
-				"          columna3 = ERROR_FUNCTION(''),",
-				"          columna4 = ERROR_FUNCTION(''),",
-				"          columna5 = ERROR_FUNCTION(''),",
-				"          columna6 = ERROR_FUNCTION(''),",
-				"          columna7 = ERROR_FUNCTION('')) ~> derivedColumn1"
+				"          driverId = toInteger(trim(driverId)),",
+				"          constructorId = toInteger(trim(constructorId)),",
+				"          number = toShort(trim(number)),",
+				"          position = toShort(trim(position)),",
+				"          q1 = iif(regexMatch(trim(q1),'^[0-9].*'),trim(q1),toString(null())),",
+				"          q2 = iif(regexMatch(trim(q2),'^[0-9].*'),trim(q2),toString(null())),",
+				"          q3 = iif(regexMatch(trim(q3),'^[0-9].*'),trim(q3),toString(null()))) ~> derivedColumn1",
+				"derivedColumn1 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     input(",
+				"          qualifyId as integer,",
+				"          raceId as integer,",
+				"          driverId as integer,",
+				"          constructorId as integer,",
+				"          number as integer,",
+				"          position as integer,",
+				"          q1 as string,",
+				"          q2 as string,",
+				"          q3 as string",
+				"     ),",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError') ~> sink1"
 			]
 		}
 	}
