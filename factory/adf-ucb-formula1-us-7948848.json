@@ -1,0 +1,16 @@
+{
+	"name": "adf-ucb-formula1-us-7948848",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "9be2c3ab-5102-4879-bfdf-df6918d90b8c",
+		"tenantId": "44b8a23f-579f-493e-a8ef-c6b04296e757"
+	}
+}
