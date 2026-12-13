@@ -5,6 +5,9 @@
 			"referenceName": "LS_Storage_Formula1",
 			"type": "LinkedServiceReference"
 		},
+		"folder": {
+			"name": "Bronze"
+		},
 		"annotations": [],
 		"type": "DelimitedText",
 		"typeProperties": {
